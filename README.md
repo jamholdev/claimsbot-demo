@@ -1,4 +1,4 @@
-# Copilot Pre-Flight
+# ClaimsBot Demo
 
 > Demo kit, work in progress. Synthetic data only. Not official GitHub content.
 
