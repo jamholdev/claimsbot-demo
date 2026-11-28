@@ -36,8 +36,8 @@ In VS Code, install the **GitHub Copilot** extension and sign in.
 ```powershell
 # 1. Unzip and enter the folder (run from the folder containing the zip, e.g. Downloads)
 cd $HOME\Downloads
-Expand-Archive .\copilot-preflight.zip -DestinationPath .
-cd .\copilot-preflight
+Expand-Archive .\claimsbot-demo.zip -DestinationPath .
+cd .\claimsbot-demo
 
 # 2. Sign in to GitHub from PowerShell (one time)
 gh auth login
@@ -46,40 +46,40 @@ gh auth login
 # 3. Initialise git and make the first commit
 git init -b main
 git add .
-git commit -m "Initial commit: Copilot Pre-Flight demo kit"
+git commit -m "Initial commit: ClaimsBot Demo demo kit"
 
 # 4. Keep the Mac/Linux script executable for other template users
 git update-index --chmod=+x scripts/reset-demo.sh
 git commit -m "Mark reset-demo.sh executable"
 
 # 5. Create a PUBLIC repo on GitHub and push in one step
-gh repo create copilot-preflight --public --source . --push
+gh repo create claimsbot-demo --public --source . --push
 ```
 
 > **Why public?** CodeQL code scanning and Copilot Autofix are free on public repos. The repo only contains synthetic data.
 
-> If `Expand-Archive` creates a nested folder (`copilot-preflight\copilot-preflight`), `cd` into the inner one. It's the one containing `README.md`.
+> If `Expand-Archive` creates a nested folder (`claimsbot-demo\claimsbot-demo`), `cd` into the inner one. It's the one containing `README.md`.
 
-**Without `gh`** (plain git): create an empty public repo named `copilot-preflight` on github.com (no README/license), then:
+**Without `gh`** (plain git): create an empty public repo named `claimsbot-demo` on github.com (no README/license), then:
 
 ```powershell
 git init -b main
 git add .
-git commit -m "Initial commit: Copilot Pre-Flight demo kit"
-git remote add origin https://github.com/<your-username>/copilot-preflight.git
+git commit -m "Initial commit: ClaimsBot Demo demo kit"
+git remote add origin https://github.com/<your-username>/claimsbot-demo.git
 git push -u origin main
 ```
 Git for Windows includes Git Credential Manager, which opens a browser window to sign you in on first push.
 
 ### Option B: Manual upload in the browser
-1. On github.com: **+** → **New repository** → name `copilot-preflight` → **Public** → don't add a README → **Create repository**.
+1. On github.com: **+** → **New repository** → name `claimsbot-demo` → **Public** → don't add a README → **Create repository**.
 2. Click **uploading an existing file**.
 3. In File Explorer, open the unzipped folder and turn on **View → Show → Hidden items** (Windows 11) or **View → Hidden items** (Windows 10) so you can see `.github`, `.gitignore`, and `.gitattributes`.
 4. Select **everything inside** the folder (Ctrl + A) and drag it onto the upload page, not the folder itself.
 5. Commit directly to `main`.
 6. Check the repo shows a `.github` folder. If not, upload it again. Without it there's no CodeQL, no custom instructions, no ruleset file.
 
-> With Option B you'll still need git + `gh` locally to use the reset script, or create the demo PR by hand (step 5 below). To get a local copy afterwards: `gh repo clone <your-username>/copilot-preflight`.
+> With Option B you'll still need git + `gh` locally to use the reset script, or create the demo PR by hand (step 5 below). To get a local copy afterwards: `gh repo clone <your-username>/claimsbot-demo`.
 
 ---
 
